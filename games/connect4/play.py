@@ -1,0 +1,84 @@
+"""Two-human terminal play: python -m games.connect4.play."""
+
+from collections.abc import Callable
+
+from .rules import COLUMNS, EMPTY, PLAYER_O, PLAYER_X, ROWS, Connect4
+
+NAMES = {PLAYER_X: "X", PLAYER_O: "O"}
+
+
+def show_board(game: Connect4) -> None:
+    """Show the board from top to bottom with human-facing columns 1-7."""
+    symbols = {EMPTY: ".", **NAMES}
+    print()
+    for row in range(ROWS):
+        cells = game.board[row * COLUMNS : (row + 1) * COLUMNS]
+        print(" " + " | ".join(symbols[cell] for cell in cells))
+    print(" " + "   ".join(str(column) for column in range(1, COLUMNS + 1)))
+    print()
+
+
+def human_policy(game: Connect4) -> int | None:
+    """Prompt for a legal column, returning its zero-based index or None to quit."""
+    legal = game.legal_actions()
+    while True:
+        text = (
+            input(
+                f"Player {NAMES[game.current_player]}, choose a column (1-7, or 'q' to quit): "
+            )
+            .strip()
+            .lower()
+        )
+        if text in ("q", "quit"):
+            return None
+        if text not in tuple(str(column) for column in range(1, COLUMNS + 1)):
+            print("Please enter a number from 1 to 7.")
+            continue
+        action = int(text) - 1
+        if action not in legal:
+            print("That column is full. Try again.")
+            continue
+        return action
+
+
+def play_game(
+    policy_x: Callable[[Connect4], int | None],
+    policy_o: Callable[[Connect4], int | None],
+    verbose: bool = True,
+) -> int | None:
+    """Play a fresh game; return the winner, EMPTY for a draw, or None on quit."""
+    game = Connect4()
+    policies = {PLAYER_X: policy_x, PLAYER_O: policy_o}
+    while True:
+        if verbose:
+            show_board(game)
+        action = policies[game.current_player](game)
+        if action is None:
+            if verbose:
+                print("Game abandoned.")
+            return None
+        _, _, done = game.step(action)
+        if done:
+            result = game.winner()
+            if verbose:
+                show_board(game)
+                if result == EMPTY:
+                    print("It's a draw!")
+                else:
+                    print(f"Player {NAMES[result]} wins!")
+            return result
+
+
+def main() -> None:
+    """Run two-human games, offering a fresh game after each completed match."""
+    print("Connect Four: X moves first. Choose columns 1-7; enter 'q' to quit.")
+    try:
+        while play_game(human_policy, human_policy) is not None:
+            if input("Play again? (y/n): ").strip().lower() not in ("y", "yes"):
+                break
+    except (EOFError, KeyboardInterrupt):
+        print("\nSession ended.")
+
+
+if __name__ == "__main__":
+    main()
