@@ -227,6 +227,22 @@ For exhaustive opponent-response checks, fixed historical-model matchups, and
 comparison reports, see the [policy assessment guide](docs/policy-assessment.md).
 These diagnostics do not change the model registry's ranking policy.
 
+## Play Connect Four
+
+Start a terminal game for two human players:
+
+```sh
+poetry run python -m games.connect4.play
+```
+
+X moves first. Take turns entering a column from **1 to 7** to drop a piece.
+Full columns and invalid input are rejected without using a turn. Connect four
+pieces horizontally, vertically, or diagonally to win. A full board without a
+winner is a draw.
+
+Enter `q` or `quit` to leave the game. After a completed game, enter `y` at the
+replay prompt to start a fresh board, with X moving first again.
+
 ## Play Tic-Tac-Toe
 
 ```sh
