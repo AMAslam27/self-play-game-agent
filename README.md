@@ -243,6 +243,50 @@ winner is a draw.
 Enter `q` or `quit` to leave the game. After a completed game, enter `y` at the
 replay prompt to start a fresh board, with X moving first again.
 
+Play against alpha-beta minimax, or compare both search modes:
+
+```sh
+poetry run python -m games.connect4.play --x human --o alpha_beta --depth 4
+poetry run python -m games.connect4.play --x minimax --o alpha_beta --depth 3
+```
+
+Computer-only matches exit after one game. Depth counts individual moves,
+including the move selected. Both policies use the same search engine and
+support both games; Connect Four defaults to depth 4 with centre-first ordering.
+Depth-limited play uses an estimate of unfinished positions and is not perfect.
+
+### Configure shared minimax
+
+`players/minimax.py` provides `minimax_policy`, `alpha_beta_minimax_policy`,
+and `make_minimax_policy`. Both policy functions accept an optional `SearchConfig`;
+the factory binds settings to a callable accepting only the game:
+
+```python
+from dataclasses import replace
+from games.connect4.search import DEFAULT_SEARCH
+from players.minimax import make_minimax_policy
+
+settings = replace(DEFAULT_SEARCH, max_depth=5, tie_break="lowest")
+bot = make_minimax_policy(settings, alpha_beta=True)
+action = bot(game)
+```
+
+Use `games.tictactoe.search.DEFAULT_SEARCH` for Tic Tac Toe. Its defaults retain
+the original full search, terminal scores of -1/0/+1, and lowest-index tie-breaking.
+Set `max_depth=None` for full search (impractical for early Connect Four positions).
+Finite depths require an evaluator; both game defaults include one. Other settings
+are `move_order`, `tie_break` (`lowest`, `highest`, or `first` in traversal order),
+and `win_score`. Evaluators receive `(game, bot)` and must return finite scores
+strictly between `-win_score` and `win_score`; terminal outcomes are checked first.
+`score_game` scores either game, while `score_position(board, turn, bot)` preserves
+the original exact Tic Tac Toe scoring interface.
+
+The shared `GameSearchAdapter` reuses each game's legal moves, `step()`, and
+terminal rules on copied positions. Game-specific `search.py` files contain
+heuristics and defaults only. Custom adapters can be passed to either policy or
+the factory for games with different position-copying needs. Evaluators and
+ordering callbacks must not mutate the supplied position.
+
 ## Play Tic-Tac-Toe
 
 ```sh

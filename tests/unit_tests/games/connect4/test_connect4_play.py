@@ -1,6 +1,6 @@
 import pytest
 
-from games.connect4.play import human_policy, main, play_game, show_board
+from games.connect4.play import human_policy, main, parse_args, play_game, show_board
 from games.connect4.rules import EMPTY, PLAYER_O, PLAYER_X, Connect4
 
 
@@ -115,7 +115,7 @@ def test_main_replays_with_fresh_board(monkeypatch, capsys):
         return next(answers)
 
     monkeypatch.setattr("builtins.input", answer)
-    main()
+    main([])
     output = capsys.readouterr().out
     assert output.count("Player X wins!") == 2
     assert prompts.count("Play again? (y/n): ") == 2
@@ -131,7 +131,7 @@ def test_main_does_not_offer_replay_after_quitting(monkeypatch, capsys):
         return "q"
 
     monkeypatch.setattr("builtins.input", answer)
-    main()
+    main([])
     assert len(prompts) == 1
     assert "Game abandoned." in capsys.readouterr().out
 
@@ -142,5 +142,34 @@ def test_main_handles_closed_or_interrupted_input(monkeypatch, capsys, error):
         raise error
 
     monkeypatch.setattr("builtins.input", interrupt)
-    main()
+    main([])
     assert "Session ended." in capsys.readouterr().out
+
+
+def test_search_cli_options():
+    args = parse_args(["--x", "minimax", "--o", "alpha_beta", "--depth", "2"])
+    assert (args.x, args.o, args.depth) == ("minimax", "alpha_beta", 2)
+
+
+@pytest.mark.parametrize("depth", ["0", "-1", "abc"])
+def test_cli_rejects_invalid_depth(depth):
+    with pytest.raises(SystemExit):
+        parse_args(["--depth", depth])
+
+
+def test_computer_match_selects_policies_and_does_not_prompt_for_replay(monkeypatch):
+    from games.connect4 import play
+
+    called = []
+
+    def fake_match(policy_x, policy_o):
+        game = Connect4()
+        assert policy_x(game) == policy_o(game) == 3
+        assert game.board == [0] * 42
+        called.append(True)
+        return 0
+
+    monkeypatch.setattr(play, "play_game", fake_match)
+    monkeypatch.setattr("builtins.input", lambda prompt: pytest.fail("Unexpected replay prompt"))
+    main(["--x", "minimax", "--o", "alpha_beta", "--depth", "1"])
+    assert called == [True]
