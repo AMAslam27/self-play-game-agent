@@ -250,6 +250,21 @@ poetry run python -m games.connect4.play --x human --o alpha_beta --depth 4
 poetry run python -m games.connect4.play --x minimax --o alpha_beta --depth 3
 ```
 
+Choose `random` for either seat to use a uniformly random legal column:
+
+```sh
+poetry run python -m games.connect4.play --x human --o random
+poetry run python -m games.connect4.play --x random --o alpha_beta --depth 4
+```
+
+Both games share `players.random.random_policy`. Existing imports from
+`games.tictactoe.play` still work. The default uses Python's global random
+generator, preserving Tic Tac Toe's `random.seed()` behavior. For independent
+reproducible matches, bind a local generator with
+`partial(random_policy, rng=random.Random(seed))` from Python's `functools` and
+`random` modules. Tic Tac Toe training/evaluation reuse their existing seeded
+generator through this shared policy, preserving move order and random draws.
+
 Computer-only matches exit after one game. Depth counts individual moves,
 including the move selected. Both policies use the same search engine and
 support both games; Connect Four defaults to depth 4 with centre-first ordering.

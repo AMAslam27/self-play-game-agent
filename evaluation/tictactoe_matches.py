@@ -4,13 +4,14 @@ import logging
 import random
 from collections.abc import Callable
 from dataclasses import dataclass
-from functools import lru_cache
+from functools import lru_cache, partial
 from time import perf_counter
 
 from evaluation.recorder import ModelIdentity, RunRecorder
 from games.tictactoe.play import play_game
 from games.tictactoe.rules import TicTacToe
 from players.minimax import minimax_policy
+from players.random import random_policy
 from training.utils import _require_positive_integer
 
 Policy = Callable[[TicTacToe], int | None]
@@ -27,7 +28,7 @@ def _minimax_action(board: tuple[int, ...], current_player: int) -> int:
 
 def make_opponent(name: str, rng: random.Random) -> Policy:
     if name == "random":
-        return lambda game: rng.choice(game.legal_actions())
+        return partial(random_policy, rng=rng)
     if name == "minimax":
         return lambda game: _minimax_action(tuple(game.board), game.current_player)
     raise ValueError(f"Unsupported opponent: {name}")

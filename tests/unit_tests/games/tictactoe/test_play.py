@@ -137,7 +137,7 @@ def test_random_policy_chooses_from_legal_actions(monkeypatch):
         selected.append(actions)
         return actions[0]
 
-    monkeypatch.setattr("games.tictactoe.play.random.choice", fake_choice)
+    monkeypatch.setattr("players.random.random.choice", fake_choice)
 
     action = random_policy(game)
 

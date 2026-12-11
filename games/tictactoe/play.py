@@ -3,7 +3,7 @@
 A *policy* is any callable: policy(game) -> action (0-8), or None to quit.
 """
 
-import random
+from players.random import random_policy as random_policy
 
 from .rules import EMPTY, PLAYER_O, PLAYER_X, TicTacToe
 
@@ -41,11 +41,6 @@ def human_policy(game):
             print("That square is taken or out of range. Try again.")
             continue
         return action
-
-
-def random_policy(game):
-    """Pick a uniformly random legal move."""
-    return random.choice(game.legal_actions())
 
 
 def play_game(policy_x, policy_o, verbose=True):
