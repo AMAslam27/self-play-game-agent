@@ -1,8 +1,13 @@
-"""Two-human terminal play: python -m games.connect4.play."""
+"""Configurable terminal play: python -m games.connect4.play."""
 
+import argparse
 from collections.abc import Callable
+from dataclasses import replace
+
+from players.minimax import make_minimax_policy
 
 from .rules import COLUMNS, EMPTY, PLAYER_O, PLAYER_X, ROWS, Connect4
+from .search import DEFAULT_SEARCH
 
 NAMES = {PLAYER_X: "X", PLAYER_O: "O"}
 
@@ -69,11 +74,38 @@ def play_game(
             return result
 
 
-def main() -> None:
-    """Run two-human games, offering a fresh game after each completed match."""
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description="Play Connect Four.")
+    for seat in ("x", "o"):
+        parser.add_argument(
+            f"--{seat}", choices=("human", "minimax", "alpha_beta"), default="human"
+        )
+    parser.add_argument(
+        "--depth",
+        type=int,
+        default=DEFAULT_SEARCH.max_depth,
+        help="Search depth in individual moves (default: 4)",
+    )
+    args = parser.parse_args(argv)
+    if args.depth < 1:
+        parser.error("--depth must be a positive integer")
+    return args
+
+
+def main(argv=None) -> None:
+    """Run selected players, retaining two-human play as the default."""
+    args = parse_args(argv)
+    settings = replace(DEFAULT_SEARCH, max_depth=args.depth)
+    policies = {
+        "human": human_policy,
+        "minimax": make_minimax_policy(settings),
+        "alpha_beta": make_minimax_policy(settings, alpha_beta=True),
+    }
     print("Connect Four: X moves first. Choose columns 1-7; enter 'q' to quit.")
     try:
-        while play_game(human_policy, human_policy) is not None:
+        while play_game(policies[args.x], policies[args.o]) is not None:
+            if "human" not in (args.x, args.o):
+                break
             if input("Play again? (y/n): ").strip().lower() not in ("y", "yes"):
                 break
     except (EOFError, KeyboardInterrupt):
