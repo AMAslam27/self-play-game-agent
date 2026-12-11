@@ -1,0 +1,744 @@
+{
+  "metadata": {
+    "schema_version": 2,
+    "status": "completed",
+    "model": {
+      "experiment_run_id": "fixture",
+      "experiment_name": "first-legal",
+      "checkpoint_path": "fixture.pt",
+      "checkpoint_hash": "fixed-hash",
+      "selection": "explicit",
+      "protocol_id": null
+    },
+    "model_config": {},
+    "device": "cpu",
+    "protocol_id": "472fdd33c22729de645c4587b9ce6562ef660319506edb3b3776c9451591b00e",
+    "protocol": {
+      "game": "tictactoe",
+      "evaluator_id": "tictactoe-sampled-v1",
+      "opponents": [
+        "random",
+        "minimax"
+      ],
+      "seats": [
+        "x",
+        "o"
+      ],
+      "base_seeds": [
+        11,
+        22
+      ],
+      "games_per_opponent_per_seat_per_seed": 4,
+      "epsilon": 0.0,
+      "encoding": "current-player-relative-v1",
+      "selection": "greedy-lowest-index-v1",
+      "seed_rule": "base + opponent_index * 2 + (seat == o)",
+      "minimax_tie_break": "lowest-index-v1"
+    },
+    "requested_batches": 8,
+    "uncertainty": {
+      "metric": "loss_rate",
+      "method": "wilson",
+      "confidence_level": 0.95,
+      "units": "proportion",
+      "scope": "Sampling uncertainty for a fixed model against the random opponent",
+      "assumption": "Independent games with a fixed loss probability",
+      "excluded_opponents": [
+        "minimax"
+      ],
+      "incomplete_batches": "Excluded from intervals and pooled summaries",
+      "training_seed_variation": "Not estimated"
+    },
+    "batches": [
+      {
+        "base_seed": 11,
+        "seed": 11,
+        "opponent": "random",
+        "seat": "x",
+        "games": 4,
+        "wins": 4,
+        "draws": 0,
+        "losses": 0,
+        "status": "completed",
+        "db_run_id": 1,
+        "average_return": 1.0,
+        "loss_rate": 0.0,
+        "loss_rate_ci_lower": 0.0,
+        "loss_rate_ci_upper": 0.4898908364545972,
+        "loss_rate_ci_method": "wilson",
+        "loss_rate_ci_confidence": 0.95,
+        "loss_rate_ci_reason": null
+      },
+      {
+        "base_seed": 11,
+        "seed": 12,
+        "opponent": "random",
+        "seat": "o",
+        "games": 4,
+        "wins": 3,
+        "draws": 0,
+        "losses": 1,
+        "status": "completed",
+        "db_run_id": 2,
+        "average_return": 0.5,
+        "loss_rate": 0.25,
+        "loss_rate_ci_lower": 0.0455872608097006,
+        "loss_rate_ci_upper": 0.699358157417598,
+        "loss_rate_ci_method": "wilson",
+        "loss_rate_ci_confidence": 0.95,
+        "loss_rate_ci_reason": null
+      },
+      {
+        "base_seed": 11,
+        "seed": 13,
+        "opponent": "minimax",
+        "seat": "x",
+        "games": 4,
+        "wins": 0,
+        "draws": 0,
+        "losses": 4,
+        "status": "completed",
+        "db_run_id": 3,
+        "average_return": -1.0,
+        "loss_rate": 1.0,
+        "loss_rate_ci_lower": null,
+        "loss_rate_ci_upper": null,
+        "loss_rate_ci_method": null,
+        "loss_rate_ci_confidence": null,
+        "loss_rate_ci_reason": "deterministic_opponent"
+      },
+      {
+        "base_seed": 11,
+        "seed": 14,
+        "opponent": "minimax",
+        "seat": "o",
+        "games": 4,
+        "wins": 0,
+        "draws": 0,
+        "losses": 4,
+        "status": "completed",
+        "db_run_id": 4,
+        "average_return": -1.0,
+        "loss_rate": 1.0,
+        "loss_rate_ci_lower": null,
+        "loss_rate_ci_upper": null,
+        "loss_rate_ci_method": null,
+        "loss_rate_ci_confidence": null,
+        "loss_rate_ci_reason": "deterministic_opponent"
+      },
+      {
+        "base_seed": 22,
+        "seed": 22,
+        "opponent": "random",
+        "seat": "x",
+        "games": 4,
+        "wins": 3,
+        "draws": 0,
+        "losses": 1,
+        "status": "completed",
+        "db_run_id": 5,
+        "average_return": 0.5,
+        "loss_rate": 0.25,
+        "loss_rate_ci_lower": 0.0455872608097006,
+        "loss_rate_ci_upper": 0.699358157417598,
+        "loss_rate_ci_method": "wilson",
+        "loss_rate_ci_confidence": 0.95,
+        "loss_rate_ci_reason": null
+      },
+      {
+        "base_seed": 22,
+        "seed": 23,
+        "opponent": "random",
+        "seat": "o",
+        "games": 4,
+        "wins": 3,
+        "draws": 0,
+        "losses": 1,
+        "status": "completed",
+        "db_run_id": 6,
+        "average_return": 0.5,
+        "loss_rate": 0.25,
+        "loss_rate_ci_lower": 0.0455872608097006,
+        "loss_rate_ci_upper": 0.699358157417598,
+        "loss_rate_ci_method": "wilson",
+        "loss_rate_ci_confidence": 0.95,
+        "loss_rate_ci_reason": null
+      },
+      {
+        "base_seed": 22,
+        "seed": 24,
+        "opponent": "minimax",
+        "seat": "x",
+        "games": 4,
+        "wins": 0,
+        "draws": 0,
+        "losses": 4,
+        "status": "completed",
+        "db_run_id": 7,
+        "average_return": -1.0,
+        "loss_rate": 1.0,
+        "loss_rate_ci_lower": null,
+        "loss_rate_ci_upper": null,
+        "loss_rate_ci_method": null,
+        "loss_rate_ci_confidence": null,
+        "loss_rate_ci_reason": "deterministic_opponent"
+      },
+      {
+        "base_seed": 22,
+        "seed": 25,
+        "opponent": "minimax",
+        "seat": "o",
+        "games": 4,
+        "wins": 0,
+        "draws": 0,
+        "losses": 4,
+        "status": "completed",
+        "db_run_id": 8,
+        "average_return": -1.0,
+        "loss_rate": 1.0,
+        "loss_rate_ci_lower": null,
+        "loss_rate_ci_upper": null,
+        "loss_rate_ci_method": null,
+        "loss_rate_ci_confidence": null,
+        "loss_rate_ci_reason": "deterministic_opponent"
+      }
+    ],
+    "active_batch": null,
+    "summary": [
+      {
+        "opponent": "random",
+        "seat": "x",
+        "games": 8,
+        "wins": 7,
+        "draws": 0,
+        "losses": 1,
+        "loss_rate": 0.125,
+        "loss_rate_ci_lower": 0.02241749145005667,
+        "loss_rate_ci_upper": 0.47088818221285345,
+        "loss_rate_ci_method": "wilson",
+        "loss_rate_ci_confidence": 0.95,
+        "loss_rate_ci_reason": null,
+        "completed_seed_batches": 2,
+        "requested_seed_batches": 2,
+        "average_return": 0.75
+      },
+      {
+        "opponent": "random",
+        "seat": "o",
+        "games": 8,
+        "wins": 6,
+        "draws": 0,
+        "losses": 2,
+        "loss_rate": 0.25,
+        "loss_rate_ci_lower": 0.07147921275210906,
+        "loss_rate_ci_upper": 0.5907245696898311,
+        "loss_rate_ci_method": "wilson",
+        "loss_rate_ci_confidence": 0.95,
+        "loss_rate_ci_reason": null,
+        "completed_seed_batches": 2,
+        "requested_seed_batches": 2,
+        "average_return": 0.5
+      },
+      {
+        "opponent": "minimax",
+        "seat": "x",
+        "games": 8,
+        "wins": 0,
+        "draws": 0,
+        "losses": 8,
+        "loss_rate": 1.0,
+        "loss_rate_ci_lower": null,
+        "loss_rate_ci_upper": null,
+        "loss_rate_ci_method": null,
+        "loss_rate_ci_confidence": null,
+        "loss_rate_ci_reason": "deterministic_opponent",
+        "completed_seed_batches": 2,
+        "requested_seed_batches": 2,
+        "average_return": -1.0
+      },
+      {
+        "opponent": "minimax",
+        "seat": "o",
+        "games": 8,
+        "wins": 0,
+        "draws": 0,
+        "losses": 8,
+        "loss_rate": 1.0,
+        "loss_rate_ci_lower": null,
+        "loss_rate_ci_upper": null,
+        "loss_rate_ci_method": null,
+        "loss_rate_ci_confidence": null,
+        "loss_rate_ci_reason": "deterministic_opponent",
+        "completed_seed_batches": 2,
+        "requested_seed_batches": 2,
+        "average_return": -1.0
+      }
+    ]
+  },
+  "csv": [
+    {
+      "base_seed": "11",
+      "seed": "11",
+      "opponent": "random",
+      "seat": "x",
+      "games": "4",
+      "wins": "4",
+      "draws": "0",
+      "losses": "0",
+      "average_return": "1.0",
+      "loss_rate": "0.0",
+      "loss_rate_ci_lower": "0.0",
+      "loss_rate_ci_upper": "0.4898908364545972",
+      "loss_rate_ci_method": "wilson",
+      "loss_rate_ci_confidence": "0.95",
+      "loss_rate_ci_reason": "",
+      "status": "completed",
+      "db_run_id": "1"
+    },
+    {
+      "base_seed": "11",
+      "seed": "12",
+      "opponent": "random",
+      "seat": "o",
+      "games": "4",
+      "wins": "3",
+      "draws": "0",
+      "losses": "1",
+      "average_return": "0.5",
+      "loss_rate": "0.25",
+      "loss_rate_ci_lower": "0.0455872608097006",
+      "loss_rate_ci_upper": "0.699358157417598",
+      "loss_rate_ci_method": "wilson",
+      "loss_rate_ci_confidence": "0.95",
+      "loss_rate_ci_reason": "",
+      "status": "completed",
+      "db_run_id": "2"
+    },
+    {
+      "base_seed": "11",
+      "seed": "13",
+      "opponent": "minimax",
+      "seat": "x",
+      "games": "4",
+      "wins": "0",
+      "draws": "0",
+      "losses": "4",
+      "average_return": "-1.0",
+      "loss_rate": "1.0",
+      "loss_rate_ci_lower": "",
+      "loss_rate_ci_upper": "",
+      "loss_rate_ci_method": "",
+      "loss_rate_ci_confidence": "",
+      "loss_rate_ci_reason": "deterministic_opponent",
+      "status": "completed",
+      "db_run_id": "3"
+    },
+    {
+      "base_seed": "11",
+      "seed": "14",
+      "opponent": "minimax",
+      "seat": "o",
+      "games": "4",
+      "wins": "0",
+      "draws": "0",
+      "losses": "4",
+      "average_return": "-1.0",
+      "loss_rate": "1.0",
+      "loss_rate_ci_lower": "",
+      "loss_rate_ci_upper": "",
+      "loss_rate_ci_method": "",
+      "loss_rate_ci_confidence": "",
+      "loss_rate_ci_reason": "deterministic_opponent",
+      "status": "completed",
+      "db_run_id": "4"
+    },
+    {
+      "base_seed": "22",
+      "seed": "22",
+      "opponent": "random",
+      "seat": "x",
+      "games": "4",
+      "wins": "3",
+      "draws": "0",
+      "losses": "1",
+      "average_return": "0.5",
+      "loss_rate": "0.25",
+      "loss_rate_ci_lower": "0.0455872608097006",
+      "loss_rate_ci_upper": "0.699358157417598",
+      "loss_rate_ci_method": "wilson",
+      "loss_rate_ci_confidence": "0.95",
+      "loss_rate_ci_reason": "",
+      "status": "completed",
+      "db_run_id": "5"
+    },
+    {
+      "base_seed": "22",
+      "seed": "23",
+      "opponent": "random",
+      "seat": "o",
+      "games": "4",
+      "wins": "3",
+      "draws": "0",
+      "losses": "1",
+      "average_return": "0.5",
+      "loss_rate": "0.25",
+      "loss_rate_ci_lower": "0.0455872608097006",
+      "loss_rate_ci_upper": "0.699358157417598",
+      "loss_rate_ci_method": "wilson",
+      "loss_rate_ci_confidence": "0.95",
+      "loss_rate_ci_reason": "",
+      "status": "completed",
+      "db_run_id": "6"
+    },
+    {
+      "base_seed": "22",
+      "seed": "24",
+      "opponent": "minimax",
+      "seat": "x",
+      "games": "4",
+      "wins": "0",
+      "draws": "0",
+      "losses": "4",
+      "average_return": "-1.0",
+      "loss_rate": "1.0",
+      "loss_rate_ci_lower": "",
+      "loss_rate_ci_upper": "",
+      "loss_rate_ci_method": "",
+      "loss_rate_ci_confidence": "",
+      "loss_rate_ci_reason": "deterministic_opponent",
+      "status": "completed",
+      "db_run_id": "7"
+    },
+    {
+      "base_seed": "22",
+      "seed": "25",
+      "opponent": "minimax",
+      "seat": "o",
+      "games": "4",
+      "wins": "0",
+      "draws": "0",
+      "losses": "4",
+      "average_return": "-1.0",
+      "loss_rate": "1.0",
+      "loss_rate_ci_lower": "",
+      "loss_rate_ci_upper": "",
+      "loss_rate_ci_method": "",
+      "loss_rate_ci_confidence": "",
+      "loss_rate_ci_reason": "deterministic_opponent",
+      "status": "completed",
+      "db_run_id": "8"
+    }
+  ],
+  "tables": {
+    "games": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        4,
+        1
+      ],
+      [
+        2,
+        1,
+        -1
+      ],
+      [
+        2,
+        2,
+        -1
+      ],
+      [
+        2,
+        3,
+        -1
+      ],
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        3,
+        1,
+        -1
+      ],
+      [
+        3,
+        2,
+        -1
+      ],
+      [
+        3,
+        3,
+        -1
+      ],
+      [
+        3,
+        4,
+        -1
+      ],
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        4,
+        2,
+        1
+      ],
+      [
+        4,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        1
+      ],
+      [
+        5,
+        1,
+        1
+      ],
+      [
+        5,
+        2,
+        1
+      ],
+      [
+        5,
+        3,
+        -1
+      ],
+      [
+        5,
+        4,
+        1
+      ],
+      [
+        6,
+        1,
+        1
+      ],
+      [
+        6,
+        2,
+        -1
+      ],
+      [
+        6,
+        3,
+        -1
+      ],
+      [
+        6,
+        4,
+        -1
+      ],
+      [
+        7,
+        1,
+        -1
+      ],
+      [
+        7,
+        2,
+        -1
+      ],
+      [
+        7,
+        3,
+        -1
+      ],
+      [
+        7,
+        4,
+        -1
+      ],
+      [
+        8,
+        1,
+        1
+      ],
+      [
+        8,
+        2,
+        1
+      ],
+      [
+        8,
+        3,
+        1
+      ],
+      [
+        8,
+        4,
+        1
+      ]
+    ],
+    "runs": [
+      [
+        1,
+        "dqn:fixture",
+        "random",
+        4,
+        11,
+        "completed"
+      ],
+      [
+        2,
+        "random",
+        "dqn:fixture",
+        4,
+        12,
+        "completed"
+      ],
+      [
+        3,
+        "dqn:fixture",
+        "minimax",
+        4,
+        13,
+        "completed"
+      ],
+      [
+        4,
+        "minimax",
+        "dqn:fixture",
+        4,
+        14,
+        "completed"
+      ],
+      [
+        5,
+        "dqn:fixture",
+        "random",
+        4,
+        22,
+        "completed"
+      ],
+      [
+        6,
+        "random",
+        "dqn:fixture",
+        4,
+        23,
+        "completed"
+      ],
+      [
+        7,
+        "dqn:fixture",
+        "minimax",
+        4,
+        24,
+        "completed"
+      ],
+      [
+        8,
+        "minimax",
+        "dqn:fixture",
+        4,
+        25,
+        "completed"
+      ]
+    ],
+    "run_models": [
+      [
+        1,
+        "x",
+        "fixture",
+        "first-legal",
+        "fixture.pt",
+        "fixed-hash",
+        "explicit",
+        "472fdd33c22729de645c4587b9ce6562ef660319506edb3b3776c9451591b00e"
+      ],
+      [
+        2,
+        "o",
+        "fixture",
+        "first-legal",
+        "fixture.pt",
+        "fixed-hash",
+        "explicit",
+        "472fdd33c22729de645c4587b9ce6562ef660319506edb3b3776c9451591b00e"
+      ],
+      [
+        3,
+        "x",
+        "fixture",
+        "first-legal",
+        "fixture.pt",
+        "fixed-hash",
+        "explicit",
+        "472fdd33c22729de645c4587b9ce6562ef660319506edb3b3776c9451591b00e"
+      ],
+      [
+        4,
+        "o",
+        "fixture",
+        "first-legal",
+        "fixture.pt",
+        "fixed-hash",
+        "explicit",
+        "472fdd33c22729de645c4587b9ce6562ef660319506edb3b3776c9451591b00e"
+      ],
+      [
+        5,
+        "x",
+        "fixture",
+        "first-legal",
+        "fixture.pt",
+        "fixed-hash",
+        "explicit",
+        "472fdd33c22729de645c4587b9ce6562ef660319506edb3b3776c9451591b00e"
+      ],
+      [
+        6,
+        "o",
+        "fixture",
+        "first-legal",
+        "fixture.pt",
+        "fixed-hash",
+        "explicit",
+        "472fdd33c22729de645c4587b9ce6562ef660319506edb3b3776c9451591b00e"
+      ],
+      [
+        7,
+        "x",
+        "fixture",
+        "first-legal",
+        "fixture.pt",
+        "fixed-hash",
+        "explicit",
+        "472fdd33c22729de645c4587b9ce6562ef660319506edb3b3776c9451591b00e"
+      ],
+      [
+        8,
+        "o",
+        "fixture",
+        "first-legal",
+        "fixture.pt",
+        "fixed-hash",
+        "explicit",
+        "472fdd33c22729de645c4587b9ce6562ef660319506edb3b3776c9451591b00e"
+      ]
+    ]
+  }
+}

@@ -2,19 +2,19 @@ from types import SimpleNamespace
 
 import pytest
 
-from evaluation import artifacts
-from evaluation.artifacts import default_plot_path
-from evaluation.database import PROJECT_ROOT
+from evaluation.common import artifacts
+from evaluation.common.artifacts import default_plot_path
+from evaluation.common.database import PROJECT_ROOT
 
 
 def test_default_plot_path_contains_utc_timestamp_and_run_id():
-    path = default_plot_path(42, "2026-10-01T13:30:25.123456+01:00")
+    path = default_plot_path(42, "2026-10-01T13:30:25.123456+01:00", game="tictactoe")
     assert path == PROJECT_ROOT / "results/tictactoe/plots/20261001T123025123456Z_run-42.png"
 
 
 def test_default_plot_path_distinguishes_run_ids():
     timestamp = "2026-10-01T12:00:00+00:00"
-    assert default_plot_path(1, timestamp) != default_plot_path(2, timestamp)
+    assert default_plot_path(1, timestamp, game="tictactoe") != default_plot_path(2, timestamp, game="tictactoe")
 
 
 def test_default_plot_path_supports_other_game_directories():
@@ -42,7 +42,7 @@ def test_small_batches_do_not_generate_charts(monkeypatch, completed, explicit_p
 
     assert artifacts.save_run_plot(
         {1: completed, 0: 0, -1: 0}, "human", "dqn",
-        SimpleNamespace(run_id=1, started_at=None), output_path=explicit_path,
+        SimpleNamespace(run_id=1, started_at=None), output_path=explicit_path, game="tictactoe",
     ) is None
 
 
@@ -56,7 +56,7 @@ def test_two_completed_games_generate_a_chart(monkeypatch):
     monkeypatch.setattr(artifacts, "plot_results", capture_plot)
     path = artifacts.save_run_plot(
         {1: 1, 0: 1, -1: 0}, "human", "dqn",
-        SimpleNamespace(run_id=1, started_at=None), output_path="results/chart.png",
+        SimpleNamespace(run_id=1, started_at=None), output_path="results/chart.png", game="tictactoe",
     )
     assert path == artifacts.Path("results/chart.png")
     assert calls == [({1: 1, 0: 1, -1: 0}, "human", "dqn")]

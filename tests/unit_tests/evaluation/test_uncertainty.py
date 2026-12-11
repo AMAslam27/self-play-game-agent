@@ -1,6 +1,6 @@
 import pytest
 
-from evaluation.uncertainty import wilson_interval
+from evaluation.common.uncertainty import wilson_interval
 
 
 @pytest.mark.parametrize("losses,expected", [(33, (0.78, 1.54)), (127, (3.57, 5.01))])

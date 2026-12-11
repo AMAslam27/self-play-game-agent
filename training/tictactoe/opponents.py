@@ -12,7 +12,7 @@ from typing import Any
 import torch
 from torch import nn
 
-from evaluation.tictactoe_matches import Policy, make_opponent
+from evaluation.tictactoe.matches import Policy, make_opponent
 from games.tictactoe.rules import TicTacToe
 from players.load_checkpoints import load_model_checkpoint
 from players.saved_agent import SavedAgentPlayer

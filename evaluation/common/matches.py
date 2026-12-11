@@ -1,36 +1,16 @@
-"""Seeded Tic-Tac-Toe baseline matches shared by training and offline eval."""
+"""Game-independent batch execution, recording and seed offsets."""
 
 import logging
-import random
 from collections.abc import Callable
 from dataclasses import dataclass
-from functools import lru_cache
 from time import perf_counter
+from typing import Any
 
-from evaluation.recorder import ModelIdentity, RunRecorder
-from games.tictactoe.play import play_game
-from games.tictactoe.rules import TicTacToe
-from players.minimax import minimax_policy
+from evaluation.common.recorder import ModelIdentity, RunRecorder
 from training.utils import _require_positive_integer
 
-Policy = Callable[[TicTacToe], int | None]
+Policy = Callable[[Any], int | None]
 logger = logging.getLogger(__name__)
-
-
-@lru_cache(maxsize=6000)
-def _minimax_action(board: tuple[int, ...], current_player: int) -> int:
-    game = TicTacToe()
-    game.board = list(board)
-    game.current_player = current_player
-    return minimax_policy(game)
-
-
-def make_opponent(name: str, rng: random.Random) -> Policy:
-    if name == "random":
-        return lambda game: rng.choice(game.legal_actions())
-    if name == "minimax":
-        return lambda game: _minimax_action(tuple(game.board), game.current_player)
-    raise ValueError(f"Unsupported opponent: {name}")
 
 
 def evaluation_seed(base_seed: int, opponent_index: int, seat: str) -> int:
@@ -57,6 +37,7 @@ def evaluate_matches(
     policy: Policy,
     opponent: Policy,
     *,
+    play_game: Callable[..., int | None],
     seat: str,
     games: int,
     recorder: RunRecorder,

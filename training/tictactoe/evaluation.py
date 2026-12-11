@@ -7,9 +7,9 @@ from collections.abc import Callable, Iterator, Mapping
 from contextlib import closing, contextmanager
 from typing import Any
 
-from evaluation.database import connect_database
-from evaluation.recorder import RunRecorder
-from evaluation.tictactoe_matches import (
+from evaluation.common.database import connect_database
+from evaluation.common.recorder import RunRecorder
+from evaluation.tictactoe.matches import (
     evaluate_matches,
     evaluation_seed,
     make_opponent,

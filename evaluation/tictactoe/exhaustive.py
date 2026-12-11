@@ -8,8 +8,8 @@ from typing import Any
 
 import torch
 
-from evaluation.model_registry import checkpoint_hash
-from evaluation.tictactoe_matches import Policy
+from evaluation.common.model_registry import checkpoint_hash
+from evaluation.tictactoe.matches import Policy
 from games.tictactoe.rules import PLAYER_O, PLAYER_X, TicTacToe
 from models.inference import resolve_device
 from players.load_checkpoints import load_model_checkpoint

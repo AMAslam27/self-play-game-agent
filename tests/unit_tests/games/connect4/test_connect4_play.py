@@ -151,6 +151,37 @@ def test_search_cli_options():
     assert (args.x, args.o, args.depth) == ("minimax", "alpha_beta", 2)
 
 
+@pytest.mark.parametrize("seat", ["x", "o"])
+def test_cli_accepts_random_opponent(seat):
+    args = parse_args([f"--{seat}", "random"])
+    assert getattr(args, seat) == "random"
+
+
+@pytest.mark.parametrize("seat", ["x", "o"])
+def test_main_uses_shared_random_policy_in_either_seat(monkeypatch, seat):
+    from games.connect4 import play
+    from players.random import random_policy
+
+    called = []
+
+    def fake_match(policy_x, policy_o):
+        assert policy_x is (random_policy if seat == "x" else human_policy)
+        assert policy_o is (random_policy if seat == "o" else human_policy)
+        called.append(True)
+        return None
+
+    monkeypatch.setattr(play, "play_game", fake_match)
+    main([f"--{seat}", "random"])
+    assert called == [True]
+
+
+def test_random_only_match_finishes_without_replay_prompt(monkeypatch, capsys):
+    monkeypatch.setattr("builtins.input", lambda prompt: pytest.fail("Unexpected prompt"))
+    main(["--x", "random", "--o", "random"])
+    output = capsys.readouterr().out
+    assert "wins!" in output or "It's a draw!" in output
+
+
 @pytest.mark.parametrize("depth", ["0", "-1", "abc"])
 def test_cli_rejects_invalid_depth(depth):
     with pytest.raises(SystemExit):

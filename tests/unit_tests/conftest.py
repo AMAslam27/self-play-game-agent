@@ -2,7 +2,7 @@ import pytest
 
 import runner
 from training.tictactoe import train
-from evaluation import artifacts
+from evaluation.common import artifacts
 from tests.unit_tests.common.mock_utils import FakeConnection, FakePlotter
 
 

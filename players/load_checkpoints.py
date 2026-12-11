@@ -17,7 +17,7 @@ from typing import Any, Generic, TypeVar
 import torch
 from torch import nn
 
-from evaluation.tictactoe_ranking import checkpoint_is_available, rank_checkpoints
+from evaluation.tictactoe.ranking import checkpoint_is_available, rank_checkpoints
 from models.inference import resolve_device
 from training.checkpoints import load_checkpoint, preserve_rng_state
 

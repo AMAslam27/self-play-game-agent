@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from evaluation.model_registry import checkpoint_hash
+from evaluation.common.model_registry import checkpoint_hash
 
 RANKING_VERSION = "tictactoe-baseline-v1"
 

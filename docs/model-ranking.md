@@ -7,7 +7,7 @@ outcomes. Checkpoint and database files remain local experiment artifacts.
 Register completed Tic-Tac-Toe DQN runs explicitly:
 
 ```sh
-poetry run python -m evaluation.model_registry training/tictactoe/runs/<run-id>
+poetry run python -m evaluation.tictactoe.model_registry training/tictactoe/runs/<run-id>
 ```
 
 Pass multiple run directories to import more than one run. Use `--registry`
@@ -60,9 +60,9 @@ automatic model selection would require a new ranking policy and protocol.
 - `best`: the first eligible checkpoint under the ranking above.
 
 Automatic selection requires a connection from
-`evaluation.model_registry.connect_registry`. It filters by game and model type.
+`evaluation.common.model_registry.connect_registry`. It filters by game and model type.
 Unavailable or changed checkpoint files are skipped; no eligible candidate
-produces a clear error. `evaluation.tictactoe_ranking.rank_checkpoints` returns the ranked
+produces a clear error. `evaluation.tictactoe.ranking.rank_checkpoints` returns the ranked
 records with experiment names, protocol IDs, component scores, and an explanation.
 The first ranking policy supports Tic-Tac-Toe; other games need their own policy.
 The runner accepts `--x dqn` or `--o dqn` with corresponding `--x-agent` or

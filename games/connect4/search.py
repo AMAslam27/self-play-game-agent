@@ -6,6 +6,8 @@ from games.connect4.rules import COLUMNS, CONNECT, EMPTY, ROWS
 from players.game_search import SearchGame
 from players.minimax import SearchConfig
 
+HEURISTIC_VERSION = "connect4-open-lines-playable-threats-v1"
+
 WINDOWS = tuple(
     tuple(
         (row + offset * dr) * COLUMNS + column + offset * dc

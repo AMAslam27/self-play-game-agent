@@ -191,7 +191,7 @@ The [per-seed results](docs/results/2026-10-15-offline/evaluation.csv) retain al
 Reproduce this offline assessment with the explicit checkpoint:
 
 ```sh
-docker compose run --rm --entrypoint python tictactoe -m evaluation.offline_eval --checkpoint training/tictactoe/runs/20261005T185241722454Z_a1f0bcd3/checkpoints/episode-00020000_updates-00071783_session-001.pt --opponents random minimax --seats x o --seeds 12345 23456 34567 --games 1000 --device cuda
+docker compose run --rm --entrypoint python tictactoe -m evaluation.tictactoe.offline_eval --checkpoint training/tictactoe/runs/20261005T185241722454Z_a1f0bcd3/checkpoints/episode-00020000_updates-00071783_session-001.pt --opponents random minimax --seats x o --seeds 12345 23456 34567 --games 1000 --device cuda
 ```
 
 These results describe three evaluation seeds for one trained model, rather
@@ -215,7 +215,7 @@ and [complete training plot snapshot](docs/results/2026-10-05-random/).
 Evaluate a saved model without resuming training:
 
 ```sh
-poetry run python -m evaluation.offline_eval --checkpoint <checkpoint.pt> --seeds 12345 23456 34567 --games 1000
+poetry run python -m evaluation.tictactoe.offline_eval --checkpoint <checkpoint.pt> --seeds 12345 23456 34567 --games 1000
 ```
 
 Games are requested per opponent, seat, and evaluation seed. Each assessment
@@ -250,10 +250,37 @@ poetry run python -m games.connect4.play --x human --o alpha_beta --depth 4
 poetry run python -m games.connect4.play --x minimax --o alpha_beta --depth 3
 ```
 
+Choose `random` for either seat to use a uniformly random legal column:
+
+```sh
+poetry run python -m games.connect4.play --x human --o random
+poetry run python -m games.connect4.play --x random --o alpha_beta --depth 4
+```
+
+Both games share `players.random.random_policy`. Existing imports from
+`games.tictactoe.play` still work. The default uses Python's global random
+generator, preserving Tic Tac Toe's `random.seed()` behavior. For independent
+reproducible matches, bind a local generator with
+`partial(random_policy, rng=random.Random(seed))` from Python's `functools` and
+`random` modules. Tic Tac Toe training/evaluation reuse their existing seeded
+generator through this shared policy, preserving move order and random draws.
+
 Computer-only matches exit after one game. Depth counts individual moves,
 including the move selected. Both policies use the same search engine and
 support both games; Connect Four defaults to depth 4 with centre-first ordering.
 Depth-limited play uses an estimate of unfinished positions and is not perfect.
+
+### Evaluate Connect Four
+
+For repeatable baseline comparisons from both seats, see the
+[Connect Four evaluation guide](docs/connect4-evaluation.md):
+
+```sh
+poetry run python -m evaluation.connect4.evaluate --policy alpha_beta --depth 4 --opponents random --seats x o --seeds 12345 23456 --games 50
+```
+
+The [evaluation package guide](evaluation/README.md) describes the separate
+`common`, `tictactoe`, and `connect4` modules and updated command paths.
 
 ### Configure shared minimax
 
@@ -316,7 +343,7 @@ Completed training runs register their final checkpoints automatically in
 `results/models.sqlite3`. Import older runs before using automatic selection:
 
 ```sh
-poetry run python -m evaluation.model_registry training/tictactoe/runs/<run-id>
+poetry run python -m evaluation.tictactoe.model_registry training/tictactoe/runs/<run-id>
 ```
 
 Use `--registry <path>` for a different registry in both training and play,

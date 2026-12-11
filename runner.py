@@ -12,14 +12,15 @@ import random
 from contextlib import closing
 from pathlib import Path
 
-from evaluation.artifacts import display_project_path, save_run_plot
-from evaluation.database import DEFAULT_DB_PATH, connect_database
-from evaluation.model_registry import (
+from evaluation.common.artifacts import display_project_path, save_run_plot
+from evaluation.common.database import connect_database
+from evaluation.common.model_registry import (
     DEFAULT_REGISTRY_PATH,
     checkpoint_hash,
     connect_registry,
 )
-from evaluation.recorder import ModelIdentity, RunRecorder
+from evaluation.common.recorder import ModelIdentity, RunRecorder
+from evaluation.tictactoe.matches import DEFAULT_DB_PATH
 from games.tictactoe.play import human_policy, play_game, random_policy
 from games.tictactoe.rules import EMPTY, PLAYER_O, PLAYER_X
 from players.load_checkpoints import load_model_checkpoint, resolve_checkpoint
@@ -239,7 +240,12 @@ def main():
                 path = Path(output_path)
                 output_path = path.with_name(f"{path.stem}_run-{run_id}{path.suffix}")
             saved_path = save_run_plot(
-                batch_results, args.x, args.o, recorder, output_path=output_path
+                batch_results,
+                args.x,
+                args.o,
+                recorder,
+                output_path=output_path,
+                game="tictactoe",
             )
             if saved_path is not None:
                 print(f"Chart saved to: {display_project_path(saved_path)}")

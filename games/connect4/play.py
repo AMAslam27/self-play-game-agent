@@ -5,6 +5,7 @@ from collections.abc import Callable
 from dataclasses import replace
 
 from players.minimax import make_minimax_policy
+from players.random import random_policy
 
 from .rules import COLUMNS, EMPTY, PLAYER_O, PLAYER_X, ROWS, Connect4
 from .search import DEFAULT_SEARCH
@@ -78,7 +79,9 @@ def parse_args(argv=None):
     parser = argparse.ArgumentParser(description="Play Connect Four.")
     for seat in ("x", "o"):
         parser.add_argument(
-            f"--{seat}", choices=("human", "minimax", "alpha_beta"), default="human"
+            f"--{seat}",
+            choices=("human", "random", "minimax", "alpha_beta"),
+            default="human",
         )
     parser.add_argument(
         "--depth",
@@ -98,6 +101,7 @@ def main(argv=None) -> None:
     settings = replace(DEFAULT_SEARCH, max_depth=args.depth)
     policies = {
         "human": human_policy,
+        "random": random_policy,
         "minimax": make_minimax_policy(settings),
         "alpha_beta": make_minimax_policy(settings, alpha_beta=True),
     }

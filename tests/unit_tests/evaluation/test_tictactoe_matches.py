@@ -3,9 +3,9 @@ from contextlib import closing
 
 import pytest
 
-from evaluation import tictactoe_matches as matches
-from evaluation.database import connect_database
-from evaluation.recorder import RunRecorder
+from evaluation.tictactoe import matches
+from evaluation.common.database import connect_database
+from evaluation.common.recorder import RunRecorder
 from games.tictactoe.rules import PLAYER_X, PLAYER_O
 from models.tictactoe_q_network import TicTacToeQNetwork
 from players.saved_agent import SavedAgentPlayer

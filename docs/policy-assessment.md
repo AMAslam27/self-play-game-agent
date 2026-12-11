@@ -7,7 +7,7 @@ overwritten. Use explicit checkpoint paths to keep model selection fixed.
 ## Exhaustive opponent responses
 
 ```sh
-poetry run python -m evaluation.exhaustive --checkpoints <model-a.pt> <model-b.pt> --device cuda --output results/tictactoe/exhaustive/my-assessment
+poetry run python -m evaluation.tictactoe.exhaustive --checkpoints <model-a.pt> <model-b.pt> --device cuda --output results/tictactoe/exhaustive/my-assessment
 ```
 
 For each checkpoint and each seat, the evaluator starts from the empty board.
@@ -34,7 +34,7 @@ shortest counterexample.
 ## Fixed historical references
 
 ```sh
-poetry run python -m evaluation.historical --checkpoints <model-a.pt> <model-b.pt> --references <old-random.pt> <old-pool.pt> --device cuda --output results/tictactoe/historical/my-assessment
+poetry run python -m evaluation.tictactoe.historical --checkpoints <model-a.pt> <model-b.pt> --references <old-random.pt> <old-pool.pt> --device cuda --output results/tictactoe/historical/my-assessment
 ```
 
 References load once and stay frozen. Each candidate plays one greedy game per
@@ -52,7 +52,7 @@ as complete comparison evidence; rerun into a new directory.
 ## Publish a comparison
 
 ```sh
-poetry run python -m evaluation.comparison_report --assessments <assessment-a.json> <assessment-b.json> --historical <historical.json> --exhaustive <exhaustive.json> --output docs/results/my-comparison
+poetry run python -m evaluation.tictactoe.comparison_report --assessments <assessment-a.json> <assessment-b.json> --historical <historical.json> --exhaustive <exhaustive.json> --output docs/results/my-comparison
 ```
 
 The report requires completed offline assessments with the same protocol ID.

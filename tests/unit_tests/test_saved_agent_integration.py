@@ -5,8 +5,8 @@ import pytest
 import torch
 
 import runner
-from evaluation.database import connect_database
-from evaluation.model_registry import checkpoint_hash, connect_registry
+from evaluation.common.database import connect_database
+from evaluation.common.model_registry import checkpoint_hash, connect_registry
 from games.tictactoe.rules import TicTacToe
 from players.load_checkpoints import resolve_checkpoint
 from tests.unit_tests.training.test_training import short_config

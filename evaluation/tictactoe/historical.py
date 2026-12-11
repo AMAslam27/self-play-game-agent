@@ -4,8 +4,8 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from evaluation.exhaustive import load_player, runtime_metadata
-from evaluation.tictactoe_matches import Policy
+from evaluation.tictactoe.exhaustive import load_player, runtime_metadata
+from evaluation.tictactoe.matches import Policy
 from games.tictactoe.play import play_game
 from training.metrics import write_json
 from utils.timestamps import utc_now

@@ -3,8 +3,7 @@
 import sqlite3
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DB_PATH = PROJECT_ROOT / "results" / "games.sqlite3"
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS runs (
@@ -40,7 +39,7 @@ CREATE TABLE IF NOT EXISTS run_models (
 """
 
 
-def connect_database(path=DEFAULT_DB_PATH):
+def connect_database(path):
     """Create the parent directory and initialise the database schema."""
     database_path = Path(path)
     database_path.parent.mkdir(parents=True, exist_ok=True)
