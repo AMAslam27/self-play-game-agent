@@ -9,9 +9,9 @@ from pathlib import Path
 import pytest
 import torch
 
-from evaluation import offline_eval
-from evaluation.database import PROJECT_ROOT, connect_database
-from evaluation.model_registry import checkpoint_hash
+from evaluation.tictactoe import offline_eval
+from evaluation.common.database import PROJECT_ROOT, connect_database
+from evaluation.common.model_registry import checkpoint_hash
 from tests.unit_tests.training.test_training import short_config
 from training.checkpoints import capture_rng_state
 from training.tictactoe import train
@@ -196,7 +196,7 @@ def test_console_identifies_deterministic_opponent_intervals_as_not_applicable()
 def test_module_entrypoint_executes_in_a_separate_process(trained_checkpoint, tmp_path):
     checkpoint, _ = trained_checkpoint
     output_root = tmp_path / "cli-assessments"
-    process = subprocess.run([sys.executable, "-m", "evaluation.offline_eval",
+    process = subprocess.run([sys.executable, "-m", "evaluation.tictactoe.offline_eval",
         "--checkpoint", str(checkpoint), "--opponents", "random", "--seats", "o",
         "--games", "2", "--device", "cpu", "--output-root", str(output_root)],
         cwd=PROJECT_ROOT, text=True, capture_output=True, timeout=60)

@@ -24,12 +24,12 @@ import numpy as np
 import torch
 import yaml
 
-from evaluation.artifacts import display_project_path
-from evaluation.model_registry import (
+from evaluation.common.artifacts import display_project_path
+from evaluation.common.model_registry import (
     DEFAULT_REGISTRY_PATH,
     connect_registry,
-    import_tictactoe_run,
 )
+from evaluation.tictactoe.model_registry import import_tictactoe_run
 from games.tictactoe.rules import PLAYER_O, PLAYER_X
 from models.tictactoe_q_network import TicTacToeQNetwork
 from training.checkpoints import (
@@ -525,7 +525,7 @@ def run_training(
                 "error": str(error),
             }
             logger.exception(
-                "Training completed, but model registration failed; retry using python -m evaluation.model_registry %s",
+                "Training completed, but model registration failed; retry using python -m evaluation.tictactoe.model_registry %s",
                 run_dir,
             )
         write_json(run_dir / "run.json", metadata)

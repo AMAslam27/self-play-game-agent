@@ -4,8 +4,8 @@ from copy import deepcopy
 
 import pytest
 
-from evaluation import comparison_report, exhaustive, historical
-from evaluation.tictactoe_matches import make_opponent
+from evaluation.tictactoe import comparison_report, exhaustive, historical
+from evaluation.tictactoe.matches import make_opponent
 from games.tictactoe.rules import TicTacToe, winner
 
 

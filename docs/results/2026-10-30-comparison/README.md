@@ -141,7 +141,7 @@ directories and plays another 120,000 games):
 
 ```powershell
 foreach ($checkpoint in $checkpoints) {
-    docker compose run --rm --entrypoint python tictactoe -m evaluation.offline_eval --checkpoint $checkpoint --opponents random minimax --seats x o --seeds 12345 23456 34567 --games 1000 --device cuda
+    docker compose run --rm --entrypoint python tictactoe -m evaluation.tictactoe.offline_eval --checkpoint $checkpoint --opponents random minimax --seats x o --seeds 12345 23456 34567 --games 1000 --device cuda
     if ($LASTEXITCODE -ne 0) { throw "Offline evaluation failed" }
 }
 ```
@@ -150,13 +150,13 @@ Run the additional checks with the same fixed checkpoints. Change output names
 when repeating; each output directory must be new:
 
 ```powershell
-poetry run python -m evaluation.exhaustive --checkpoints $checkpoints --device cuda --output results/tictactoe/exhaustive/reproduction
+poetry run python -m evaluation.tictactoe.exhaustive --checkpoints $checkpoints --device cuda --output results/tictactoe/exhaustive/reproduction
 if ($LASTEXITCODE -ne 0) { throw "Exhaustive evaluation failed" }
-poetry run python -m evaluation.historical --checkpoints $checkpoints --references $references --device cuda --output results/tictactoe/historical/reproduction
+poetry run python -m evaluation.tictactoe.historical --checkpoints $checkpoints --references $references --device cuda --output results/tictactoe/historical/reproduction
 if ($LASTEXITCODE -ne 0) { throw "Historical evaluation failed" }
 
 $assessments = @(Get-ChildItem "$published/assessments/*.json" | ForEach-Object { $_.FullName })
-poetry run python -m evaluation.comparison_report --assessments $assessments --historical results/tictactoe/historical/reproduction/historical.json --exhaustive results/tictactoe/exhaustive/reproduction/exhaustive.json --output results/tictactoe/reports/reproduction
+poetry run python -m evaluation.tictactoe.comparison_report --assessments $assessments --historical results/tictactoe/historical/reproduction/historical.json --exhaustive results/tictactoe/exhaustive/reproduction/exhaustive.json --output results/tictactoe/reports/reproduction
 ```
 
 To regenerate only the report, supply the published `historical.json` and

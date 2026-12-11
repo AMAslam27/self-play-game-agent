@@ -5,7 +5,7 @@ from functools import partial
 
 import pytest
 
-from evaluation.tictactoe_matches import make_opponent
+from evaluation.tictactoe.matches import make_opponent
 from games.connect4.rules import Connect4
 from games.tictactoe.play import random_policy as legacy_import
 from games.tictactoe.rules import TicTacToe

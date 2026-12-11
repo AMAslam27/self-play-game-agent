@@ -3,7 +3,7 @@
 Evaluate a saved Tic-Tac-Toe model independently of training:
 
 ```sh
-poetry run python -m evaluation.offline_eval --checkpoint <checkpoint.pt> --seeds 12345 23456 34567 --games 1000 --device cpu
+poetry run python -m evaluation.tictactoe.offline_eval --checkpoint <checkpoint.pt> --seeds 12345 23456 34567 --games 1000 --device cpu
 ```
 
 The model is loaded once and plays greedy legal moves. No learning, exploration,
@@ -27,7 +27,7 @@ This selects the model; the new assessment receives its own protocol fingerprint
 Run inside the same environment where the model registry was populated:
 
 ```sh
-docker compose run --rm --entrypoint python tictactoe -m evaluation.offline_eval --agent best --seeds 12345 23456 34567 --games 1000
+docker compose run --rm --entrypoint python tictactoe -m evaluation.tictactoe.offline_eval --agent best --seeds 12345 23456 34567 --games 1000
 ```
 
 An explicit `--checkpoint` path bypasses registry selection. The Compose mount

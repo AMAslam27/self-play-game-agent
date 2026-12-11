@@ -1,6 +1,6 @@
 import pytest
 
-from evaluation import recorder
+from evaluation.common import recorder
 
 
 @pytest.fixture

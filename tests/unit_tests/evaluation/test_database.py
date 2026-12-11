@@ -1,6 +1,6 @@
 import pytest
 
-from evaluation import database
+from evaluation.common import database
 from tests.unit_tests.common.mock_utils import FakePath
 
 

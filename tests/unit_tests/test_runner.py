@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 import runner
-from evaluation import artifacts
+from evaluation.common import artifacts
 from tests.unit_tests.common.mock_utils import FakePlotter
 from games.tictactoe.rules import EMPTY, PLAYER_O, PLAYER_X
 
