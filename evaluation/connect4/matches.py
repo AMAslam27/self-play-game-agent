@@ -1,7 +1,7 @@
 """Connect Four policy configuration and bindings to common match execution."""
 
 import random
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import replace
 from functools import partial
 
@@ -65,5 +65,9 @@ def batch_seed(base_seed: int, opponent: str, seat: str, role: str) -> int:
     return int(identity[:15], 16)
 
 
-def evaluate_matches(policy: Policy, opponent: Policy, **kwargs) -> MatchResult:
-    return _evaluate_matches(policy, opponent, play_game=play_game, **kwargs)
+def evaluate_matches(
+    policy: Policy, opponent: Policy, *, opening: Sequence[int] = (), **kwargs
+) -> MatchResult:
+    return _evaluate_matches(
+        policy, opponent, play_game=partial(play_game, opening=opening), **kwargs
+    )

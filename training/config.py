@@ -99,9 +99,10 @@ def resolve_config(
     *,
     episodes: int | None = None,
     device: str | None = None,
+    defaults: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Resolve defaults; paths are relative to the project, not config or cwd."""
-    config = _merge(DEFAULT_CONFIG, supplied)
+    config = _merge(DEFAULT_CONFIG if defaults is None else defaults, supplied)
     if episodes is not None:
         config["training"]["episodes"] = episodes
     if device is not None:

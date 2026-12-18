@@ -149,8 +149,10 @@ def summarise(
     batches: list[dict[str, Any]],
     opponents: Sequence[str],
     seats: Sequence[str],
-    seed_count: int,
+    batch_count: int,
     statistics: Callable[..., dict[str, Any]],
+    *,
+    batch_type: str = "seed",
 ) -> list[dict[str, Any]]:
     """Pool only full batches; partial batches remain available as audit rows."""
     summary = []
@@ -173,8 +175,8 @@ def summarise(
                     "seat": seat,
                     **counts,
                     **statistics(opponent, counts["games"], counts["losses"]),
-                    "completed_seed_batches": len(rows),
-                    "requested_seed_batches": seed_count,
+                    f"completed_{batch_type}_batches": len(rows),
+                    f"requested_{batch_type}_batches": batch_count,
                     "average_return": (counts["wins"] - counts["losses"])
                     / counts["games"]
                     if counts["games"]

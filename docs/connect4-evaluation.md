@@ -13,6 +13,28 @@ controls search opponents. Both count individual moves, including the selected
 move. Human players are excluded from evaluation. Defaults are alpha-beta at
 depth 4 against random, both seats, seed 12345, and 100 games per batch.
 
+## Evaluate a DQN checkpoint
+
+Use `--checkpoint` in place of `--policy` to load a Connect Four DQN
+checkpoint. Evaluation uses greedy legal actions on CPU with no exploration.
+The assessment records the checkpoint's SHA-256, and SQLite records its
+identity and seat alongside each match batch.
+
+```powershell
+poetry run python -m evaluation.connect4.evaluate --checkpoint "<checkpoint>" --opponents random --seats x o --seeds 12345 23456 34567 --games 100
+poetry run python -m evaluation.connect4.evaluate --checkpoint "<checkpoint>" --opponents alpha_beta --opponent-depth 4 --seats x o --games 1
+```
+
+To play the same fixed starting positions from both seats, add
+`--openings <file.json>` with deterministic policies. The file contains an
+array of nonempty move sequences using zero-based columns, for example
+`[[3, 2, 4, 2], [3, 3, 4, 5, 6]]`. Positions must be legal, distinct, and
+nonterminal. Each position is played once per seat and opponent, with the
+next player determined by the opening moves. The assessment embeds the
+sequences, and the fixed-opening CSV includes a one-based `opening_index`.
+Use one seed and one game per opening in this mode. Report counts for these
+deterministic matchups.
+
 ## Repeatability
 
 Each batch creates separate local generators for candidate and opponent. Seeds
@@ -27,8 +49,8 @@ streams. Candidate algorithms share the same opponent stream for comparisons.
 With the same implementation, runtime, and settings, repeated assessments have
 the same per-game outcomes. IDs, timestamps, and durations naturally differ.
 Plain and alpha-beta minimax with equal settings select the same moves.
-Deterministic policies always start from an empty board; changing seeds alone
-does not create different openings or provide additional playing-strength evidence.
+The default is an empty starting board. Changing seeds alone does not vary the
+starting position for deterministic policies.
 
 ## Saved evidence
 
