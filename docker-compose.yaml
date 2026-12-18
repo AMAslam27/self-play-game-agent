@@ -24,3 +24,10 @@ services:
     tty: true
     entrypoint: ["python", "-m", "training.tictactoe.train"]
     command: ["--config", "training/tictactoe/config.example.yaml"]
+
+  connect4-training:
+    <<: *game-base
+    profiles: ["training"]
+    tty: true
+    entrypoint: ["python", "-m", "training.connect4.train"]
+    command: ["--config", "training/connect4/config.example.yaml"]

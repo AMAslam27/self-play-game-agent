@@ -91,6 +91,8 @@ def load_model_checkpoint(
     path: str | Path,
     model_factory: Callable[[Mapping[str, Any]], ModelT],
     device: str | torch.device = "auto",
+    *,
+    expected_game: str | None = None,
 ) -> LoadedModel[ModelT]:
     """Build a model from saved config and strictly restore online weights.
 
@@ -105,6 +107,8 @@ def load_model_checkpoint(
     """
     checkpoint_path = Path(path).expanduser().resolve()
     payload = load_checkpoint(checkpoint_path)
+    if expected_game is not None and payload.get("game") != expected_game:
+        raise ValueError(f"Checkpoint does not belong to {expected_game}")
     config = payload.get("config")
     run_id = payload.get("run_id")
     agent = payload.get("agent")

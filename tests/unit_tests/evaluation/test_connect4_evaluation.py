@@ -163,3 +163,74 @@ def test_module_entrypoint_writes_results_and_exits(tmp_path):
     assert "candidate X" in process.stdout and "candidate O" in process.stdout
     assert "2/2 complete seed batches" in process.stdout
     assert assessment(next(tmp_path.iterdir()))[0]["status"] == "completed"
+
+
+def test_checkpoint_evaluation_records_hash_and_candidate_seat(tmp_path):
+    import torch
+
+    from evaluation.common.model_registry import checkpoint_hash
+    from models.connect4_q_network import Connect4QNetwork
+    from training.checkpoints import CHECKPOINT_VERSION
+
+    checkpoint = tmp_path / "model.pt"
+    torch.save({
+        "checkpoint_version": CHECKPOINT_VERSION,
+        "game": "connect4",
+        "run_id": "test-run",
+        "config": {"network": {}},
+        "agent": {"online_network": Connect4QNetwork().state_dict()},
+    }, checkpoint)
+    directory = module.evaluate(checkpoint=checkpoint, games=2, output_root=tmp_path)
+    metadata, _, games, runs = assessment(directory)
+    digest = checkpoint_hash(checkpoint)
+    assert metadata["protocol"]["candidate"]["checkpoint_sha256"] == digest
+    assert metadata["checkpoint"]["run_id"] == "test-run"
+    assert len(games) == 4
+    assert runs[0][1:3] == (f"dqn:{digest}", "random")
+    assert runs[1][1:3] == ("random", f"dqn:{digest}")
+    with closing(sqlite3.connect(directory / "games.sqlite3")) as connection:
+        assert connection.execute(
+            "SELECT seat, checkpoint_hash FROM run_models ORDER BY run_id"
+        ).fetchall() == [("x", digest), ("o", digest)]
+
+
+def test_fixed_openings_reach_policies_in_both_seats(tmp_path, monkeypatch):
+    moves = [[3], [2, 4]]
+    opening_file = tmp_path / "openings.json"
+    opening_file.write_text(json.dumps(moves))
+    starts = []
+
+    def make_policy(name, *_):
+        def observe(game):
+            count = sum(piece != 0 for piece in game.board)
+            if count == 1 or (count == 2 and game.board[38] == 0):
+                starts.append((name, game.current_player, count))
+            return game.legal_actions()[0]
+        return observe
+
+    monkeypatch.setattr(module, "make_policy", make_policy)
+    directory = module.evaluate(
+        "minimax", opponents=["alpha_beta"], openings=opening_file, output_root=tmp_path
+    )
+    metadata, rows, games, _ = assessment(directory)
+    assert metadata["protocol"]["openings"] == moves
+    assert [row["opening_index"] for row in rows] == ["1", "2", "1", "2"]
+    assert starts == [
+        ("alpha_beta", -1, 1), ("minimax", 1, 2),
+        ("minimax", -1, 1), ("alpha_beta", 1, 2),
+    ]
+    assert len(games) == 4
+    assert all(row["completed_opening_batches"] == 2 for row in metadata["summary"])
+    assert all(row["loss_rate_ci_lower"] is None for row in metadata["summary"])
+
+
+@pytest.mark.parametrize("moves", [
+    [], [[True]], [[7]], [[0, 1, 0, 1, 0, 1, 0]], [[0, 1, 2], [2, 1, 0]],
+])
+def test_invalid_fixed_openings_create_no_assessment(tmp_path, moves):
+    opening_file = tmp_path / "openings.json"
+    opening_file.write_text(json.dumps(moves))
+    output = tmp_path / "results"
+    with pytest.raises(ValueError):
+        module.evaluate(opponents=["alpha_beta"], openings=opening_file, output_root=output)
+    assert not output.exists()

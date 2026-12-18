@@ -270,6 +270,29 @@ including the move selected. Both policies use the same search engine and
 support both games; Connect Four defaults to depth 4 with centre-first ordering.
 Depth-limited play uses an estimate of unfinished positions and is not perfect.
 
+### Train a Connect Four DQN
+
+The example trains against uniform random play, alternating X and O. It uses
+CUDA by default and records the actual device in the run metadata.
+
+```powershell
+poetry run python -m training.connect4.train
+```
+
+Use `--device cpu` to run on CPU or `--device auto` to use CUDA when available
+with a CPU fallback. The NVIDIA-enabled Docker Compose service uses the same
+defaults.
+
+```powershell
+docker compose run --rm connect4-training
+```
+
+Use `--config <path>` to customize the
+[example settings](training/connect4/config.example.yaml). Metrics and
+checkpoints are saved under `training/connect4/runs/`. To resume a run, pass
+`--resume <run-directory>/checkpoints/latest.pt` and, if needed,
+`--episodes <total>`.
+
 ### Evaluate Connect Four
 
 For repeatable baseline comparisons from both seats, see the

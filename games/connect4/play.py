@@ -1,7 +1,7 @@
 """Configurable terminal play: python -m games.connect4.play."""
 
 import argparse
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import replace
 
 from players.minimax import make_minimax_policy
@@ -47,13 +47,24 @@ def human_policy(game: Connect4) -> int | None:
         return action
 
 
+def game_from_opening(opening: Sequence[int]) -> Connect4:
+    """Replay a legal move sequence and return the resulting nonterminal game."""
+    game = Connect4()
+    for action in opening:
+        if game.step(action)[2]:
+            raise ValueError("An opening must end before the game is over")
+    return game
+
+
 def play_game(
     policy_x: Callable[[Connect4], int | None],
     policy_o: Callable[[Connect4], int | None],
     verbose: bool = True,
+    *,
+    opening: Sequence[int] = (),
 ) -> int | None:
-    """Play a fresh game; return the winner, EMPTY for a draw, or None on quit."""
-    game = Connect4()
+    """Play from a fresh opening; return the winner, EMPTY for a draw, or None on quit."""
+    game = game_from_opening(opening)
     policies = {PLAYER_X: policy_x, PLAYER_O: policy_o}
     while True:
         if verbose:
